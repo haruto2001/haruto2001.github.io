@@ -355,13 +355,6 @@ button:focus-visible {
   gap: 10px;
 }
 
-.inline-links[data-profile-field="links"] {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-}
-
 .profile-links-text {
   display: flex;
   flex-direction: column;

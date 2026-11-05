@@ -37,12 +37,12 @@ export function createThemeController(context, localeStore) {
     const nextTheme = getNextTheme(theme);
     const textKey = nextTheme === "dark" ? "labels.themeDark" : "labels.themeLight";
     const ariaKey = nextTheme === "dark" ? "labels.switchToDark" : "labels.switchToLight";
-    const visibleLabel = localeStore.getValue(textKey);
-    const actionLabel = localeStore.getValue(ariaKey);
     const iconUrl = resolveThemeIconUrl(nextTheme);
 
     themeToggleButtons.forEach((button) => {
       const srLabel = button.querySelector("[data-theme-toggle-label]");
+      const visibleLabel = localeStore.getValue(textKey, srLabel?.textContent ?? "");
+      const actionLabel = localeStore.getValue(ariaKey, button.getAttribute("aria-label") ?? "");
 
       button.dataset.themeTarget = nextTheme;
       button.style.setProperty("--theme-icon-url", `url("${iconUrl}")`);

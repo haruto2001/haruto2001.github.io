@@ -2,6 +2,7 @@ import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { sectionDefinitions } from "./section-config.js";
 import { renderPageContent } from "./static-page-content.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -143,19 +144,14 @@ function resolveLocalizedValue(value, language) {
 }
 
 function renderNavigationButtons(locale) {
-  return [
-    ["education", locale.sections.education],
-    ["publications", locale.sections.publications],
-    ["awards", locale.sections.awards],
-    ["career", locale.sections.career],
-  ]
+  return sectionDefinitions
     .map(
-      ([id, label]) => `<a
-  href="#${id}"
+      (section) => `<a
+  href="#${section.id}"
   class="site-nav-button"
-  data-target="${id}"
-  data-locale-text="sections.${id}"
->${label}</a>`,
+  data-target="${section.id}"
+  data-locale-text="sections.${section.key}"
+>${locale.sections[section.key]}</a>`,
     )
     .map((markup) => indent(markup, 10))
     .join("\n");
