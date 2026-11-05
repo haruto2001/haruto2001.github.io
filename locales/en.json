@@ -25,6 +25,10 @@
     "funding": "Funding",
     "career": "Career"
   },
+  "employmentTypes": {
+    "internship": "Internship",
+    "partTime": "Part-time"
+  },
   "publicationGroups": {
     "conferencePeerReviewed": "Conference (Peer Reviewed)",
     "workshopPeerReviewed": "Workshop (Peer Reviewed)",

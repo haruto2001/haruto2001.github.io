@@ -10,6 +10,7 @@ const LANGUAGES = ["ja", "en"];
 const TIMELINE_DATE_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/;
 const FULL_DATE_PATTERN = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 const PUBLICATION_TYPES = new Set(["conference", "workshop", "journal", "preprint"]);
+const EMPLOYMENT_TYPES = new Set(["internship", "partTime"]);
 const HEX_COLOR_PATTERN = /^#(?:[a-fA-F0-9]{6}|[a-fA-F0-9]{3})$/;
 
 function isNonEmptyString(value) {
@@ -382,6 +383,11 @@ function validateTimelineRecord(filePath, recordPath, record, labelKey, validato
   if (record[secondaryKey] !== undefined) {
     validateLocalizedStrings(record[secondaryKey], recordPath, secondaryKey, validator);
   }
+  validator.assert(
+    record.employmentType === undefined || EMPLOYMENT_TYPES.has(record.employmentType),
+    recordPath,
+    `\`employmentType\` must be one of ${[...EMPLOYMENT_TYPES].join(", ")} when present`,
+  );
   if (record.note !== undefined) {
     validateLocalizedStrings(record.note, recordPath, "note", validator, { allowEmpty: true });
   }

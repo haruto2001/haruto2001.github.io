@@ -120,6 +120,7 @@ function formatCareerRecord(record) {
     isCurrent: record?.isCurrent === true ? true : undefined,
     organization: canonicalLocalizedString(record?.organization, { allowEmpty: false }),
     position: canonicalLocalizedString(record?.position, { allowEmpty: false }),
+    employmentType: pickString(record?.employmentType) || undefined,
     url: pickString(record?.url),
     note: canonicalLocalizedString(record?.note, { allowEmpty: true }),
   };
@@ -132,6 +133,7 @@ function formatCareerRecord(record) {
     ...(baseRecord.isCurrent ? { isCurrent: true } : {}),
     organization: baseRecord.organization,
     position: baseRecord.position,
+    ...(baseRecord.employmentType ? { employmentType: baseRecord.employmentType } : {}),
     url: baseRecord.url,
     note: baseRecord.note,
   };

@@ -97,6 +97,14 @@ function createLinkedHtml(text, url, resolveUrl, attributes = "") {
   return `<a href="${href}"${attributes}>${escapeHtml(text)}</a>`;
 }
 
+function resolveEmploymentTypeLabel(record, locale) {
+  if (!record.employmentType) {
+    return "";
+  }
+
+  return locale.employmentTypes?.[record.employmentType] ?? "";
+}
+
 function renderTimelineRecord(record, labelKey, currentLabel, resolveUrl, suffixKeys = ["position", "note"]) {
   const suffix = createJoinedSuffix(suffixKeys.map((key) => record[key]));
   const endLabel = record.isCurrent ? currentLabel : record.end;
@@ -206,7 +214,13 @@ function renderSection(section, locale, recordsByType, resolveUrl) {
   } else if (section.recordType === "career") {
     body = renderRecordList(
       records.map((record) =>
-        renderTimelineRecord(record, "organization", locale.labels.current, resolveUrl),
+        renderTimelineRecord(
+          { ...record, employmentTypeLabel: resolveEmploymentTypeLabel(record, locale) },
+          "organization",
+          locale.labels.current,
+          resolveUrl,
+          ["position", "employmentTypeLabel", "note"],
+        ),
       ),
       locale.labels.emptyState,
     );

@@ -67,6 +67,15 @@ npm run build
 
 継続中の学歴や経歴は、`end: null` と `isCurrent: true` で表現します。
 
+経歴の雇用形態は `employmentType` で指定します。  
+値は `internship` / `partTime` のいずれかで、表示文字列は `locales/*.json` の `employmentTypes` に 1 箇所だけ置きます。  
+レコードごとに訳語を書かないので、表記が揺れません。新しい雇用形態を追加する場合は、`locales/*.json` と `scripts/validate-data.mjs` の `EMPLOYMENT_TYPES` の両方に値を足してください。  
+`note` は雇用形態ではなく、個別の補足情報に使います。
+
+```json
+{"id":"career-2024-10-xxxxxxxx","start":"2024-10","end":null,"isCurrent":true,"organization":{"ja":"...","en":"..."},"position":{"ja":"...","en":"..."},"employmentType":"partTime","url":"","note":{"ja":"","en":""}}
+```
+
 ```json
 {"id":"education-2025-04-xxxxxxxx","start":"2025-04","end":null,"isCurrent":true,"affiliation":{"ja":"...","en":"..."}}
 ```
