@@ -48,6 +48,9 @@ npm run validate
 npm run build
 ```
 
+`position` には学年を含めています（例: `博士後期課程1年`）。  
+**この値は時間が経つと自動で古くなりますが、ビルドも検証も検出しません。**  
+進級のタイミング（毎年 4 月）に `data/profile.json` の `position` を更新してください。
 ### 2. 学歴・受賞・研究資金・経歴を更新する
 
 - `data/education.jsonl`
