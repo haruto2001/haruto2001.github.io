@@ -97,8 +97,8 @@ function createLinkedHtml(text, url, resolveUrl, attributes = "") {
   return `<a href="${href}"${attributes}>${escapeHtml(text)}</a>`;
 }
 
-function renderTimelineRecord(record, labelKey, currentLabel, resolveUrl) {
-  const suffix = createJoinedSuffix([record.position, record.note]);
+function renderTimelineRecord(record, labelKey, currentLabel, resolveUrl, suffixKeys = ["position", "note"]) {
+  const suffix = createJoinedSuffix(suffixKeys.map((key) => record[key]));
   const endLabel = record.isCurrent ? currentLabel : record.end;
   const main = `${escapeHtml(record.start)} - ${escapeHtml(endLabel)}: `;
   const label = createLinkedHtml(record[labelKey], record.url, resolveUrl);
@@ -184,6 +184,8 @@ function renderSection(section, locale, recordsByType, resolveUrl) {
     records.sort(compareAwardRecords);
   } else if (section.recordType === "career") {
     records.sort(compareTimelineRecords);
+  } else if (section.recordType === "funding") {
+    records.sort(compareTimelineRecords);
   } else if (section.recordType === "publications") {
     records.sort(comparePublicationRecords);
   }
@@ -205,6 +207,16 @@ function renderSection(section, locale, recordsByType, resolveUrl) {
     body = renderRecordList(
       records.map((record) =>
         renderTimelineRecord(record, "organization", locale.labels.current, resolveUrl),
+      ),
+      locale.labels.emptyState,
+    );
+  } else if (section.recordType === "funding") {
+    body = renderRecordList(
+      records.map((record) =>
+        renderTimelineRecord(record, "program", locale.labels.current, resolveUrl, [
+          "funder",
+          "note",
+        ]),
       ),
       locale.labels.emptyState,
     );

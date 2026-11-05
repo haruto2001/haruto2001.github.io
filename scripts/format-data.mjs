@@ -137,6 +137,30 @@ function formatCareerRecord(record) {
   };
 }
 
+function formatFundingRecord(record) {
+  const baseRecord = {
+    start: pickString(record?.start),
+    end: pickNullableString(record?.end),
+    isCurrent: record?.isCurrent === true ? true : undefined,
+    program: canonicalLocalizedString(record?.program, { allowEmpty: false }),
+    funder: canonicalLocalizedString(record?.funder, { allowEmpty: false }),
+    url: pickString(record?.url),
+    note: canonicalLocalizedString(record?.note, { allowEmpty: true }),
+  };
+  const id = pickString(record?.id) || createRecordId("funding", baseRecord.start, baseRecord);
+
+  return {
+    id,
+    start: baseRecord.start,
+    end: baseRecord.end,
+    ...(baseRecord.isCurrent ? { isCurrent: true } : {}),
+    program: baseRecord.program,
+    funder: baseRecord.funder,
+    url: baseRecord.url,
+    note: baseRecord.note,
+  };
+}
+
 function formatAwardRecord(record) {
   const baseRecord = {
     title: canonicalLocalizedString(record?.title, { allowEmpty: false }),
@@ -268,6 +292,15 @@ async function main() {
     ),
   );
   await writeJsonl("data/awards.jsonl", awards);
+
+  const funding = (await readJsonl("data/funding.jsonl")).map(formatFundingRecord);
+  warnings.push(
+    ...collectCaseVariantWarnings(
+      "data/funding.jsonl",
+      funding.flatMap((record) => [record.program?.en, record.funder?.en, record.note?.en]),
+    ),
+  );
+  await writeJsonl("data/funding.jsonl", funding);
 
   const publications = (await readJsonl("data/publications.jsonl")).map(formatPublicationRecord);
   warnings.push(

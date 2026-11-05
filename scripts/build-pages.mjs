@@ -359,6 +359,7 @@ async function buildPage(language, siteConfig, siteMeta) {
   const rawRecordsByType = {
     education: await loadJsonl(path.join(rootDir, "data", "education.jsonl")),
     awards: await loadJsonl(path.join(rootDir, "data", "awards.jsonl")),
+    funding: await loadJsonl(path.join(rootDir, "data", "funding.jsonl")),
     career: await loadJsonl(path.join(rootDir, "data", "career.jsonl")),
     publications: await loadJsonl(path.join(rootDir, "data", "publications.jsonl")),
   };

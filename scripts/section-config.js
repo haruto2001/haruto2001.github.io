@@ -15,6 +15,11 @@ export const sectionDefinitions = [
     recordType: "awards",
   },
   {
+    id: "funding",
+    key: "funding",
+    recordType: "funding",
+  },
+  {
     id: "career",
     key: "career",
     recordType: "career",

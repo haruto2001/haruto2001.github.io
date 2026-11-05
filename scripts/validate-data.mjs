@@ -362,7 +362,7 @@ async function validateSiteMeta(validator) {
   );
 }
 
-function validateTimelineRecord(filePath, recordPath, record, labelKey, validator) {
+function validateTimelineRecord(filePath, recordPath, record, labelKey, validator, secondaryKey = "position") {
   if (!isObject(record)) {
     validator.addError(recordPath, "record must be an object");
     return;
@@ -379,8 +379,8 @@ function validateTimelineRecord(filePath, recordPath, record, labelKey, validato
     recordPath,
     "`isCurrent` must be a boolean when present",
   );
-  if (record.position !== undefined) {
-    validateLocalizedStrings(record.position, recordPath, "position", validator);
+  if (record[secondaryKey] !== undefined) {
+    validateLocalizedStrings(record[secondaryKey], recordPath, secondaryKey, validator);
   }
   if (record.note !== undefined) {
     validateLocalizedStrings(record.note, recordPath, "note", validator, { allowEmpty: true });
@@ -420,7 +420,7 @@ function validateTimelineRecord(filePath, recordPath, record, labelKey, validato
   }
 }
 
-async function validateTimelineFile(fileName, labelKey, validator) {
+async function validateTimelineFile(fileName, labelKey, validator, secondaryKey = "position") {
   const filePath = path.join(rootDir, "data", fileName);
   const records = await readJsonl(filePath, validator);
   const seenIds = new Set();
@@ -428,7 +428,14 @@ async function validateTimelineFile(fileName, labelKey, validator) {
     if (isObject(value)) {
       validateRecordId(value.id, createRecordPath(filePath, line), validator, seenIds);
     }
-    validateTimelineRecord(filePath, createRecordPath(filePath, line), value, labelKey, validator);
+    validateTimelineRecord(
+      filePath,
+      createRecordPath(filePath, line),
+      value,
+      labelKey,
+      validator,
+      secondaryKey,
+    );
   });
 }
 
@@ -630,6 +637,7 @@ async function main() {
   await validateTimelineFile("education.jsonl", "affiliation", validator);
   await validateTimelineFile("career.jsonl", "organization", validator);
   await validateAwards(validator);
+  await validateTimelineFile("funding.jsonl", "program", validator, "funder");
   await validatePublications(validator);
 
   if (validator.errors.length > 0) {

@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, "..");
-const SECTION_IDS = ["education", "publications", "awards", "career"];
+const SECTION_IDS = ["education", "publications", "awards", "funding", "career"];
 const SUPPORTED_LANGUAGES = ["ja", "en"];
 
 function isLocalizedValueObject(value) {

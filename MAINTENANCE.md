@@ -48,10 +48,11 @@ npm run validate
 npm run build
 ```
 
-### 2. 学歴・受賞・経歴を更新する
+### 2. 学歴・受賞・研究資金・経歴を更新する
 
 - `data/education.jsonl`
 - `data/awards.jsonl`
+- `data/funding.jsonl`
 - `data/career.jsonl`
 
 各ファイルは 1 行 1 レコードの `jsonl` 形式です。  
@@ -72,6 +73,16 @@ npm run build
 ```json
 {"id":"award-2026-03-xxxxxxxx","title":{"ja":"優秀賞","en":"Excellence Award"},"organization":{"ja":"...","en":"..."},"date":"2026-03","rate":"1/32","url":"","note":{"ja":"","en":""}}
 ```
+
+研究資金（フェローシップ、育成プログラム、研究助成）は `data/funding.jsonl` で管理します。  
+受賞が「時点」の記録であるのに対し、研究資金は「期間」の記録なので、学歴・経歴と同じ `start` / `end` / `isCurrent` を持ちます。  
+主ラベルは `program`（プログラム名）で、`funder`（資金提供元）を後ろに付けます。`url` がある場合は `program` にリンクが付きます。
+
+```json
+{"id":"funding-2026-04-xxxxxxxx","start":"2026-04","end":null,"isCurrent":true,"program":{"ja":"...","en":"..."},"funder":{"ja":"...","en":"..."},"url":"","note":{"ja":"","en":""}}
+```
+
+採択率を記載したい場合は `note` に入れてください。`rate` は受賞専用で、ラベルが「受賞率」固定です。
 
 編集後は、`npm run format:data` と `npm run validate` を実行してから `npm run build` を実行してください。  
 `npm run format:data` は軽い表記揺れを検出した場合に警告を出しますが、自動修正はしません。
