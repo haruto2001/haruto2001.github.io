@@ -12,6 +12,6 @@
     "benchmark": "node scripts/benchmark.mjs"
   },
   "devDependencies": {
-    "playwright": "^1.59.0"
+    "playwright": "^1.65.2"
   }
 }
